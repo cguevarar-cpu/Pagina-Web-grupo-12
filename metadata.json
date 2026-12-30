@@ -1,0 +1,6 @@
+{
+  "name": "Educación Inclusiva y Adaptaciones Curriculares en Ecuador",
+  "description": "Guía académica interactiva sobre el marco normativo ecuatoriano (LOEI y Acuerdo Ministerial 295), el rol de las UDAI, el DIAC, el enfoque DUA y la evaluación inclusiva. UNEMI Posgrados — Grupo 12.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

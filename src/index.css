@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #041A2C;
+  --color-navy-900: #082B47;
+  --color-navy-800: #0E3D63;
+  --color-navy-700: #165180;
+  --color-navy-100: #E4ECF3;
+  --color-navy-50: #F2F5F8;
+
+  --color-gold-700: #8A5B00;
+  --color-gold-600: #B37B0B;
+  --color-gold-500: #D99A17;
+  --color-gold-400: #E6B13E;
+  --color-gold-100: #FAF1DB;
+  --color-gold-50: #FCF8EE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Smooth hairline focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #082B47;
+  outline-offset: 2px;
+}
+
+/* Editorial drop cap for opening narrative */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.86;
+  padding-right: 0.5rem;
+  padding-top: 0.15rem;
+  color: #082B47;
+}
+
+/* Subtle range input styling */
+input[type="range"].edu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #D5DCE4;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].edu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #082B47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(8, 43, 71, 0.35);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].edu-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].edu-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #082B47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(8, 43, 71, 0.35);
+  cursor: pointer;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
