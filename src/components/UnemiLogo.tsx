@@ -36,7 +36,7 @@ export function UnemiLogo({ className = '', compact = false }: UnemiLogoProps) {
   return (
     <div
       className={`relative overflow-hidden bg-[#FCFCFA] ${
-        compact ? 'aspect-[2.3/1] w-44 rounded-md' : 'aspect-[2.35/1] w-full rounded-lg'
+        compact ? 'aspect-[2.15/1] w-44 rounded-md' : 'aspect-[2.15/1] w-full rounded-lg'
       } ${className}`}
     >
       <img
@@ -44,7 +44,7 @@ export function UnemiLogo({ className = '', compact = false }: UnemiLogoProps) {
         alt="Emblema Estudiante de Posgrado — UNEMI Posgrados"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="h-full w-full scale-[1.22] object-cover object-[49%_46%]"
+        className="h-full w-full object-cover object-[50%_49%]"
       />
     </div>
   );

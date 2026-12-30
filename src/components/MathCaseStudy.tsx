@@ -41,6 +41,10 @@ function formatDecimalEs(n: number): string {
   return n.toFixed(2).replace('.', ',');
 }
 
+function formatNum(n: number): string {
+  return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+}
+
 export function MathCaseStudy() {
   const [scenarioId, setScenarioId] = useState<string>(MATH_SCENARIOS[0].id);
   const scenario =
@@ -82,7 +86,7 @@ export function MathCaseStudy() {
   return (
     <section
       id="caso-practico"
-      className="border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-3xl">
@@ -137,6 +141,7 @@ export function MathCaseStudy() {
                   <button
                     key={item.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleSelectScenario(item)}
                     className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
@@ -269,15 +274,18 @@ export function MathCaseStudy() {
                     {isClosed ? 'Límite cerrado [ ]' : 'Límite abierto ( )'}
                   </text>
 
-                  {/* Witness value pin */}
+                  {/* Witness value pin (routed cleanly below tick labels to prevent overlap) */}
                   <line
                     x1={witnessX}
-                    y1={118}
+                    y1={120}
                     x2={witnessX}
-                    y2={84}
+                    y2={109}
                     stroke={satisfies ? '#0E5A36' : '#A62323'}
                     strokeWidth="2"
-                    strokeDasharray="3 2"
+                  />
+                  <polygon
+                    points={`${witnessX},79 ${witnessX - 5},87 ${witnessX + 5},87`}
+                    fill={satisfies ? '#0E5A36' : '#A62323'}
                   />
                   <circle
                     cx={witnessX}
@@ -289,18 +297,18 @@ export function MathCaseStudy() {
                   />
                   <text
                     x={witnessX}
-                    y={136}
+                    y={135}
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight="700"
                     fill={satisfies ? '#0E5A36' : '#A62323'}
                     fontFamily="IBM Plex Mono, monospace"
                   >
-                    x = {witness < 0 ? `−${Math.abs(witness)}` : witness}
+                    x = {formatNum(witness)}
                   </text>
                   <text
                     x={witnessX}
-                    y={152}
+                    y={151}
                     textAnchor="middle"
                     fontSize="10"
                     fontWeight="600"
@@ -329,14 +337,14 @@ export function MathCaseStudy() {
                         onClick={() => setWitness(scenario.sampleWitnessGood)}
                         className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#082B47] transition-colors hover:bg-[#F2F5F8]"
                       >
-                        Probar válido ({scenario.sampleWitnessGood})
+                        Probar válido ({formatNum(scenario.sampleWitnessGood)})
                       </button>
                       <button
                         type="button"
                         onClick={() => setWitness(scenario.sampleWitnessBad)}
                         className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#082B47] transition-colors hover:bg-[#F2F5F8]"
                       >
-                        Probar inválido ({scenario.sampleWitnessBad})
+                        Probar inválido ({formatNum(scenario.sampleWitnessBad)})
                       </button>
                     </div>
                   </div>
@@ -372,7 +380,7 @@ export function MathCaseStudy() {
                         : 'No cumple la desigualdad original'}
                     </p>
                     <p className="mt-0.5 font-mono text-xs tabular-nums">
-                      Sustitución: {lhs} {opSymbol(scenario.originalOp)} {rhs}{' '}
+                      Para x = {formatNum(witness)}: {formatNum(lhs)} {opSymbol(scenario.originalOp)} {formatNum(rhs)}{' '}
                       ({satisfies ? 'verdadero' : 'falso'})
                     </p>
                   </div>
@@ -460,6 +468,7 @@ export function MathCaseStudy() {
                 <button
                   key={id}
                   type="button"
+                  aria-pressed={rubricView === id}
                   onClick={() => setRubricView(id)}
                   className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     rubricView === id

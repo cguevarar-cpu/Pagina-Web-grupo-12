@@ -18,7 +18,7 @@ export function AdaptationsSection() {
   return (
     <section
       id="adaptaciones"
-      className="border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -47,6 +47,7 @@ export function AdaptationsSection() {
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedDimension(opt.id)}
                   className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active

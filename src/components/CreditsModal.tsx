@@ -63,9 +63,10 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
 
         {/* Interactive segmented tab */}
         <div className="border-b border-[#DDE3EA] bg-[#F8F9FA] px-6 py-3">
-          <div className="inline-flex rounded-lg bg-[#E4ECF3] p-1">
+          <div role="group" aria-label="Vista de créditos" className="inline-flex rounded-lg bg-[#E4ECF3] p-1">
             <button
               type="button"
+              aria-pressed={tab === 'ficha'}
               onClick={() => setTab('ficha')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 tab === 'ficha'
@@ -77,6 +78,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
             </button>
             <button
               type="button"
+              aria-pressed={tab === 'original'}
               onClick={() => setTab('original')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 tab === 'original'

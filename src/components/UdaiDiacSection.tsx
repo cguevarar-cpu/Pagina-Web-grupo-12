@@ -6,7 +6,7 @@ export function UdaiDiacSection() {
   return (
     <section
       id="udai-diac"
-      className="border-b border-[#DDE3EA] bg-white py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-white py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">

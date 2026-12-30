@@ -373,7 +373,7 @@ export const MATH_SCENARIOS: MathScenario[] = [
     label: 'Con cambio de signo (−2x + 4 ≤ 10)',
     originalLatex: '−2x + 4 ≤ 10',
     contextProblem:
-      'En una jornada escolar, un presupuesto de reserva disminuye en $2 por cada ficha adicional utilizada. Si inicia en 4 unidades extra y no debe superar un déficit equivalente a 10 en la escala de balance, ¿qué valores de x mantienen válida la desigualdad?',
+      'En un modelo térmico de laboratorio, una variable de control inicia en 4 °C y disminuye 2 °C por cada unidad x de ajuste. Si no debe superar los 10 °C (−2x + 4 ≤ 10), ¿qué valores reales de x mantienen válida la condición?',
     steps: [
       {
         instruction: 'Despejamos el término constante restando 4 en ambos miembros.',

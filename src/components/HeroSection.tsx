@@ -10,7 +10,7 @@ export function HeroSection({ onOpenCredits }: HeroSectionProps) {
   return (
     <section
       id="inicio"
-      className="border-b border-[#DDE3EA] bg-white"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-white"
     >
       <div className="mx-auto max-w-6xl px-6 py-14 lg:py-20">
         <div className="grid items-stretch gap-12 lg:grid-cols-12">

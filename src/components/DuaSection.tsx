@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DUA_PILLARS } from '../data/content';
 
-type RampUser = 'silla' | 'coche' | 'maleta' | 'bicicleta';
+type RampUser = 'silla' | 'coche' | 'maleta' | 'movilidad';
 
 const RAMP_USERS: {
   id: RampUser;
@@ -27,7 +27,7 @@ const RAMP_USERS: {
       'Estudiantes y docentes que transportan materiales pesados avanzan con mayor seguridad y autonomía.',
   },
   {
-    id: 'bicicleta',
+    id: 'movilidad',
     label: 'Adulto mayor o lesión',
     insight:
       'Quien atraviesa una dificultad temporal encuentra un acceso inmediato, exactamente igual que en las NEE transitorias.',
@@ -41,7 +41,7 @@ export function DuaSection() {
   return (
     <section
       id="dua"
-      className="border-b border-[#DDE3EA] bg-white py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-white py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
@@ -165,14 +165,34 @@ export function DuaSection() {
                   {RAMP_USERS.map((u, idx) => {
                     const x = 115 + idx * 92;
                     const yRamp = 202 - ((x - 56) / (470 - 56)) * 46;
+                    const yRail = 176 - ((x - 68) / (462 - 68)) * 44;
                     const isSelected = activeUser === u.id;
                     return (
                       <g
                         key={u.id}
-                        transform={`translate(${x}, ${yRamp - 24})`}
+                        transform={`translate(${x}, ${yRail - 28})`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Ver perfil ${idx + 1}: ${u.label}`}
+                        aria-pressed={isSelected}
                         onClick={() => setActiveUser(u.id)}
-                        className="cursor-pointer"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setActiveUser(u.id);
+                          }
+                        }}
+                        className="cursor-pointer focus:outline-none"
                       >
+                        <line
+                          x1="0"
+                          y1={isSelected ? 17 : 13}
+                          x2="0"
+                          y2={yRamp - (yRail - 28)}
+                          stroke={isSelected ? '#082B47' : '#CBD5E1'}
+                          strokeWidth="1.5"
+                          strokeDasharray="2 2"
+                        />
                         <circle
                           cx="0"
                           cy="0"
@@ -195,7 +215,7 @@ export function DuaSection() {
                         {isSelected && (
                           <text
                             x="0"
-                            y="-28"
+                            y="-26"
                             textAnchor="middle"
                             fontSize="11"
                             fontWeight="600"
@@ -237,6 +257,7 @@ export function DuaSection() {
                       <button
                         key={u.id}
                         type="button"
+                        aria-pressed={selected}
                         onClick={() => setActiveUser(u.id)}
                         className={`min-h-[42px] rounded-md border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                           selected

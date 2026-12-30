@@ -41,7 +41,7 @@ export function Header() {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-6 text-sm font-medium text-[#475569] md:flex"
+          className="hidden items-center gap-6 text-sm font-medium text-[#475569] lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -58,7 +58,7 @@ export function Header() {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#caso-practico"
-            className="hidden rounded-md bg-[#082B47] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0E3D63] whitespace-nowrap shrink-0 md:inline-flex"
+            className="hidden rounded-md bg-[#082B47] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0E3D63] whitespace-nowrap shrink-0 lg:inline-flex"
           >
             Caso práctico
           </a>
@@ -67,7 +67,7 @@ export function Header() {
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#DDE3EA] text-[#082B47] transition-colors hover:bg-[#F1F4F8] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#DDE3EA] text-[#082B47] transition-colors hover:bg-[#F1F4F8] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -85,7 +85,7 @@ export function Header() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DDE3EA] bg-white px-6 py-4 md:hidden">
+        <div className="border-t border-[#DDE3EA] bg-white px-6 py-4 lg:hidden">
           <nav aria-label="Menú móvil" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a

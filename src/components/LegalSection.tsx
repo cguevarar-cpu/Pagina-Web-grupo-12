@@ -57,7 +57,7 @@ export function LegalSection() {
   return (
     <section
       id="marco-legal"
-      className="border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
+      className="scroll-mt-16 border-b border-[#DDE3EA] bg-[#F8F9FA] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -75,7 +75,7 @@ export function LegalSection() {
 
           {/* Interactive filter control */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filtrar normativa por cuerpo legal"
             className="inline-flex flex-wrap gap-1 self-start rounded-lg bg-[#E4ECF3] p-1 md:self-auto"
           >
@@ -85,8 +85,7 @@ export function LegalSection() {
                 <button
                   key={opt.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setFilter(opt.id)}
                   className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
@@ -137,7 +136,7 @@ export function LegalSection() {
         {/* Art. 13 Equivalence Table + Interactive Classroom Ratio Calculator */}
         <div
           id="ratio-aula"
-          className="mt-14 grid items-stretch gap-8 lg:grid-cols-12"
+          className="scroll-mt-20 mt-14 grid items-stretch gap-8 lg:grid-cols-12"
         >
           {/* Official table */}
           <div className="flex flex-col rounded-xl border border-[#DDE3EA] bg-white p-6 lg:col-span-7 lg:p-7">
